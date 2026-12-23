@@ -8,7 +8,7 @@ import (
 
 const (
 	Name      = "multipass"
-	Version   = "v0.3.3"
+	Version   = "v0.4.0"
 	Namespace = "incsteps"
 	Publisher = "incsteps"
 
@@ -52,6 +52,7 @@ func Build() (p.Provider, error) {
 		WithConfig(infer.Config(&resources.Config{})).
 		WithResources(
 			infer.Resource[*resources.Instance, resources.InstanceArgs, resources.InstanceState](&resources.Instance{}),
+			infer.Resource[*resources.Snapshot, resources.SnapshotArgs, resources.SnapshotState](&resources.Snapshot{}),
 			infer.Resource[*resources.Mount, resources.MountArgs, resources.MountState](&resources.Mount{}),
 		).
 		Build()

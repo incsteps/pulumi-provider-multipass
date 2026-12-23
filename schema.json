@@ -1,7 +1,7 @@
 {
   "name": "multipass",
   "displayName": "Multipass",
-  "version": "v0.3.3",
+  "version": "v0.4.0",
   "description": "A Pulumi native provider for Canonical Multipass — declarative, snapshot-aware VM management via the multipass CLI.",
   "keywords": [
     "pulumi",
@@ -218,6 +218,51 @@
         "instanceName",
         "sourcePath",
         "targetPath"
+      ]
+    },
+    "multipass:resources:Snapshot": {
+      "description": "A snapshot of a Multipass virtual machine instance.",
+      "properties": {
+        "comment": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "instanceName": {
+          "type": "string"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "size": {
+          "type": "string"
+        },
+        "snapshotName": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "instanceName",
+        "snapshotName",
+        "createdAt",
+        "parent",
+        "size"
+      ],
+      "inputProperties": {
+        "comment": {
+          "type": "string"
+        },
+        "instanceName": {
+          "type": "string"
+        },
+        "snapshotName": {
+          "type": "string"
+        }
+      },
+      "requiredInputs": [
+        "instanceName",
+        "snapshotName"
       ]
     }
   }
