@@ -26,6 +26,7 @@
         "resources/index.ts",
         "resources/instance.ts",
         "resources/mount.ts",
+        "resources/snapshot.ts",
         "utilities.ts"
     ]
 }

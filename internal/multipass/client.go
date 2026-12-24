@@ -242,6 +242,7 @@ func (c *Client) DeleteSnapshot(ctx context.Context, instanceName, snapshotName 
 	_, err := c.exec(ctx, c.bin, "delete", "--purge", instanceName+"."+snapshotName)
 	if err != nil {
 		if strings.Contains(err.Error(), "does not exist") ||
+			strings.Contains(err.Error(), "No such snapshot") ||
 			strings.Contains(err.Error(), "not found") {
 			return nil
 		}
